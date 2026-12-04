@@ -1,0 +1,120 @@
+/* The Cathedral of Curiosity — color palette and typography */
+:root {
+  --black: #141118; --panel: #211B2C; --gold: #D8AD55;
+  --parchment: #F5EBD6; --muted-gold: #D1B788;
+  --sapphire: #2346A0; --amethyst: #7444A6; --ruby: #A82D50;
+  --emerald: #21785B; --blue: #359DC1; --rose: #C56999;
+  --muted: #C9BFCC; --line: #57465F;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--black); color: var(--parchment); font: 15px/1.75 Verdana, Geneva, sans-serif; }
+a { color: var(--gold); text-underline-offset: 4px; }
+a:hover { color: var(--parchment); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+button { font: inherit; }
+h1,h2,h3 { font-family: Almendra, Georgia, serif; color: var(--gold); line-height: 1.13; font-weight: 700; margin: 0; }
+h1 { font-size: clamp(2.45rem, 6vw, 4.8rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+p { margin: 0 0 1em; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+.skip { position: absolute; left: 12px; top: -100px; z-index: 10; background: var(--parchment); color: var(--black); padding: 8px 12px; }
+.skip:focus { top: 10px; }
+/* Navigation and banner */
+.site-nav { background: #1A1520; border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 57px; }
+.wordmark { color: var(--gold); text-decoration: none; font-family: Almendra, Georgia, serif; font-size: 1.35rem; font-weight: bold; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.nav-links a { font-size: .8rem; text-decoration: none; color: var(--parchment); }
+.nav-links a:hover { color: var(--gold); }
+.hero { text-align: center; padding-top: 24px; }
+.banner { width: 100%; height: auto; }
+.hero-copy { padding: 30px 0 28px; }
+.eyebrow { color: var(--muted-gold); font-size: .72rem; font-weight: bold; letter-spacing: .17em; text-transform: uppercase; }
+.hero .eyebrow { margin-bottom: 12px; }
+.tagline { color: var(--parchment); font-size: clamp(1rem, 2vw, 1.2rem); margin: 9px 0 0; }
+.ornament { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--gold); width: min(400px, 80%); margin: 18px auto 0; }
+.ornament::before, .ornament::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.ornament::after { transform: rotate(180deg); }
+.ornament span { width: 10px; height: 10px; border: 1px solid var(--gold); transform: rotate(45deg); background: var(--amethyst); }
+/* Episodes */
+.section { padding: 34px 0; }
+.section-title { text-align: center; margin-bottom: 24px; }
+.feature { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: clamp(20px, 4vw, 38px); border: 1px solid var(--gold); background: var(--panel); position: relative; }
+.feature::before { position: absolute; content: ''; inset: 5px; border: 1px solid #D8AD552D; pointer-events: none; }
+.feature h2 { margin: 8px 0 4px; }
+.feature .subtitle { color: var(--parchment); font-size: 1rem; margin: 0 0 15px; }
+.feature-copy > p:not(.eyebrow):not(.subtitle) { max-width: 70ch; }
+.episode-emblem { display: grid; place-items: center; align-self: center; color: var(--gold); }
+.episode-emblem svg { width: min(100%, 165px); height: auto; }
+.audio-panel { margin-top: 22px; padding: 16px; background: var(--black); border: 1px solid var(--line); }
+.audio-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.audio-top strong { font-size: .83rem; }
+.audio-top span { font-size: .75rem; color: var(--muted); }
+audio { display: block; width: 100%; min-width: 0; }
+.audio-actions { display: flex; gap: 12px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+.small-button { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 5px 12px; border-radius: 3px; cursor: pointer; font-size: .78rem; }
+.small-button:hover:not(:disabled) { background: var(--gold); color: var(--black); }
+.small-button:disabled { opacity: .55; cursor: default; }
+#player-status { color: var(--muted); font-size: .75rem; margin: 0; }
+.episode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.episode-card { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent); padding: 24px; display: grid; grid-template-columns: 64px 1fr; gap: 18px; }
+.tarot { --accent: var(--amethyst); }
+.santa { --accent: var(--emerald); }
+.episode-card .eyebrow { margin-bottom: 7px; font-size: .67rem; }
+.episode-card h3 { margin-bottom: 4px; }
+.episode-card .subtitle { color: var(--parchment); margin-bottom: 12px; font-size: .87rem; }
+.episode-card .description { color: var(--muted); font-size: .82rem; margin-bottom: 12px; }
+.episode-card a { font-size: .81rem; }
+.episode-card svg { width: 100%; height: auto; align-self: start; }
+/* Meet the hosts */
+.host-intro { text-align: center; max-width: 65ch; margin: -9px auto 26px; color: var(--muted); font-size: .9rem; }
+.host-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.host { text-align: center; padding: 0 14px; }
+.host img { width: min(240px, 80%); margin: 0 auto 16px; }
+.host h3 { margin: 0 0 5px; }
+.role { color: var(--muted-gold); font-size: .8rem; margin-bottom: 15px; }
+.bio { text-align: left; font-size: .9rem; max-width: 48ch; margin: auto; }
+/* Footer and fictional episode pages */
+.site-footer { margin-top: 35px; padding: 26px 0 32px; text-align: center; border-top: 1px solid var(--line); background: #1A1520; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 18px 0 12px; }
+.socials button { background: none; border: 1px solid var(--line); border-radius: 50%; width: 42px; height: 42px; display: grid; place-items: center; color: var(--gold); cursor: pointer; }
+.socials button:hover { border-color: var(--gold); }
+.socials svg { width: 19px; height: 19px; }
+.fine-print { color: var(--muted); font-size: .75rem; margin-bottom: 8px; }
+.handwritten { font-family: 'Dawning of a New Day', 'Segoe Print', cursive; color: var(--muted-gold); font-size: 1.26rem; line-height: 1.4; transform: rotate(-2deg); margin: 15px auto 7px; max-width: 560px; }
+.curiosity-page { width: min(790px, 100%); margin: 0 auto; padding: clamp(22px, 5vw, 44px); background: var(--panel); border: 1px solid var(--gold); }
+.curiosity-page h2 { margin: 12px 0 8px; }
+.curiosity-page h3 { margin: 24px 0 12px; font-size: 1.7rem; }
+.curiosity-page ul { padding-left: 1.3em; }
+.curiosity-page li { padding-left: .25em; margin-bottom: 12px; }
+.curiosity-page li::marker { color: var(--gold); }
+.sign-off { margin: 28px auto 22px; text-align: center; }
+.sign-off p { margin: 0 0 7px; }
+.sign-off .stay { font: 700 2rem/1.2 Almendra, Georgia, serif; color: var(--gold); }
+.sign-off .handwritten { margin: 16px 0 8px auto; text-align: right; max-width: 430px; }
+.back { display: inline-block; margin-bottom: 20px; font-size: .82rem; }
+dialog { color: var(--parchment); background: var(--panel); border: 1px solid var(--gold); padding: 28px; width: min(90%, 480px); }
+dialog::backdrop { background: #000B; }
+dialog h2 { font-size: 2rem; margin-bottom: 12px; }
+/* Mobile layouts */
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 28px); }
+  .nav-inner { justify-content: center; flex-direction: column; gap: 3px; padding: 8px 0; }
+  .nav-links { justify-content: center; gap: 8px 20px; }
+  .hero { padding-top: 14px; }
+  .hero-copy { padding: 20px 0 15px; }
+  .section { padding: 23px 0; }
+  .feature { grid-template-columns: 1fr; gap: 12px; }
+  .episode-emblem svg { width: 100px; }
+  .feature .eyebrow, .feature h2, .feature .subtitle { text-align: center; }
+  .episode-grid, .host-grid { grid-template-columns: 1fr; }
+  .host-grid { gap: 32px; }
+  .host { padding: 0 6px; }
+  .host img { width: min(230px, 75%); }
+  .episode-card { padding: 19px; grid-template-columns: 48px 1fr; gap: 13px; }
+  .handwritten { font-size: 1.13rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
